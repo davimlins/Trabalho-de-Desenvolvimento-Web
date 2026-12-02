@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro | TechBancada</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body data-page="cadastro">
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="../index.html"><b>TB</b>TechBancada</a>
+
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+
+      <nav aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="produtos.html">Produtos</a></li>
+          <li><a href="cadastro.html" aria-current="page">Cadastro</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="admin.html">Administração</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Criar conta</h1>
+    <p class="muted">Cadastro de cliente. Os dados são salvos no banco de dados.</p>
+
+    <form class="box" id="form-cadastro" novalidate>
+      <div class="field">
+        <label for="nome">Nome completo</label>
+        <input id="nome" name="nome" type="text" data-rules="required|min:3" autocomplete="name">
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="cpf">CPF</label>
+          <input id="cpf" name="cpf" type="text" data-rules="required|cpf"
+                 inputmode="numeric" maxlength="14" placeholder="000.000.000-00" data-mask="cpf">
+        </div>
+
+        <div class="field">
+          <label for="telefone">Telefone</label>
+          <input id="telefone" name="telefone" type="tel" data-rules="tel"
+                 maxlength="15" placeholder="(41) 99999-0000" data-mask="tel" autocomplete="tel">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" data-rules="required|email" autocomplete="email">
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="senha">Senha (mín. 6 caracteres)</label>
+          <input id="senha" name="senha" type="password" data-rules="required|min:6" autocomplete="new-password">
+        </div>
+
+        <div class="field">
+          <label for="senha2">Confirmar senha</label>
+          <input id="senha2" name="senha2" type="password" data-rules="required|match:senha" autocomplete="new-password">
+        </div>
+      </div>
+
+      <button class="btn" type="submit">Criar conta</button>
+      <div class="msg" role="status"></div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="in">
+      <span>© 2026 TechBancada. Todos os direitos reservados.</span>
+      <span>Contato: <a href="mailto:contato@techbancada.com.br">contato@techbancada.com.br</a></span>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | TechBancada</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="home">
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="index.html"><b>TB</b>TechBancada</a>
+
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+
+      <nav aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="pages/produtos.html">Produtos</a></li>
+          <li><a href="pages/cadastro.html">Cadastro</a></li>
+          <li><a href="pages/login.html">Login</a></li>
+          <li><a href="pages/contato.html">Contato</a></li>
+          <li><a href="pages/admin.html">Administração</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div>
+        <h1>Computadores, peças e periféricos com preço de bancada.</h1>
+        <p class="lead">
+          Monte seu PC, troque o SSD ou equipe o escritório inteiro.
+          Compare os produtos por categoria e peça orçamento sem sair da página.
+        </p>
+        <p>
+          <a class="btn" href="pages/produtos.html">Ver produtos</a>
+          <a class="btn alt" href="pages/cadastro.html">Criar conta</a>
+        </p>
+      </div>
+
+      <aside class="specs" aria-label="Destaques da loja">
+        <dl>
+          <dt>Garantia</dt>
+          <dd>12 meses em todo hardware</dd>
+
+          <dt>Montagem</dt>
+          <dd>Gratuita na compra de peças</dd>
+
+          <dt>Atendimento</dt>
+          <dd>Seg a sáb, 9h às 18h</dd>
+
+          <dt>Retirada</dt>
+          <dd>Em loja, no mesmo dia</dd>
+        </dl>
+      </aside>
+    </section>
+
+    <h2>Categorias</h2>
+    <div class="grid" id="cats"></div>
+
+    <h2>Em destaque</h2>
+    <div class="grid" id="destaques"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="in">
+      <span>© 2026 TechBancada. Todos os direitos reservados.</span>
+      <span>Contato: <a href="mailto:contato@techbancada.com.br">contato@techbancada.com.br</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

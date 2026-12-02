@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administração | TechBancada</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body data-page="admin">
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="../index.html"><b>TB</b>TechBancada</a>
+
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+
+      <nav aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="produtos.html">Produtos</a></li>
+          <li><a href="cadastro.html">Cadastro</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="admin.html" aria-current="page">Administração</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Administração</h1>
+    <p class="muted">CRUD de produtos, categorias e clientes. Os dados são salvos no banco de dados MySQL.</p>
+
+    <div class="tabs">
+      <button class="chip" data-panel="p-prod" aria-pressed="true">Produtos</button>
+      <button class="chip" data-panel="p-cat" aria-pressed="false">Categorias</button>
+      <button class="chip" data-panel="p-cli" aria-pressed="false">Clientes</button>
+    </div>
+
+
+    <!-- ===== Produtos ===== -->
+    <section class="panel active" id="p-prod">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>Categoria</th>
+              <th>Preço</th>
+              <th>Estoque</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tb-produtos"></tbody>
+        </table>
+      </div>
+
+      <form class="box" id="form-produto" novalidate>
+        <h2 style="margin-top:0">Produto</h2>
+
+        <div class="field">
+          <label for="p-nome">Nome</label>
+          <input id="p-nome" name="nome" type="text" data-rules="required|min:3">
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="p-cat">Categoria</label>
+            <select id="p-cat" name="categoria_id" data-rules="required"></select>
+          </div>
+
+          <div class="field">
+            <label for="p-preco">Preço (R$)</label>
+            <input id="p-preco" name="preco" type="number" data-rules="required|num:0.01" step="0.01">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="p-estoque">Estoque</label>
+          <input id="p-estoque" name="estoque" type="number" data-rules="required|int|num:0" min="0">
+        </div>
+
+        <div class="field">
+          <label for="p-desc">Descrição</label>
+          <textarea id="p-desc" name="descricao" rows="3" data-rules=""></textarea>
+        </div>
+
+        <button class="btn salvar" type="submit">Salvar</button>
+        <button class="btn alt cancelar" type="button" hidden>Cancelar edição</button>
+        <div class="msg" role="status"></div>
+      </form>
+    </section>
+
+
+    <!-- ===== Categorias ===== -->
+    <section class="panel" id="p-cat">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>Descrição</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tb-categorias"></tbody>
+        </table>
+      </div>
+
+      <form class="box" id="form-categoria" novalidate>
+        <h2 style="margin-top:0">Categoria</h2>
+
+        <div class="field">
+          <label for="c-nome">Nome</label>
+          <input id="c-nome" name="nome" type="text" data-rules="required|min:3">
+        </div>
+
+        <div class="field">
+          <label for="c-desc">Descrição</label>
+          <input id="c-desc" name="descricao" type="text" data-rules="">
+        </div>
+
+        <button class="btn salvar" type="submit">Salvar</button>
+        <button class="btn alt cancelar" type="button" hidden>Cancelar edição</button>
+        <div class="msg" role="status"></div>
+      </form>
+    </section>
+
+
+    <!-- ===== Clientes ===== -->
+    <section class="panel" id="p-cli">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>E-mail</th>
+              <th>Telefone</th>
+              <th>Perfil</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tb-clientes"></tbody>
+        </table>
+      </div>
+
+      <form class="box" id="form-cliente" novalidate>
+        <h2 style="margin-top:0">Cliente</h2>
+
+        <div class="field">
+          <label for="l-nome">Nome</label>
+          <input id="l-nome" name="nome" type="text" data-rules="required|min:3">
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="l-cpf">CPF</label>
+            <input id="l-cpf" name="cpf" type="text" data-rules="required|cpf"
+                   inputmode="numeric" maxlength="14" data-mask="cpf">
+          </div>
+
+          <div class="field">
+            <label for="l-tel">Telefone</label>
+            <input id="l-tel" name="telefone" type="tel" data-rules="tel" maxlength="15" data-mask="tel">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="l-email">E-mail</label>
+          <input id="l-email" name="email" type="email" data-rules="required|email">
+        </div>
+
+        <div class="field">
+          <label for="l-senha">Senha (opcional; em branco mantém a atual)</label>
+          <input id="l-senha" name="senha" type="password" data-rules="min:6" autocomplete="new-password">
+        </div>
+
+        <button class="btn salvar" type="submit">Salvar</button>
+        <button class="btn alt cancelar" type="button" hidden>Cancelar edição</button>
+        <div class="msg" role="status"></div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="in">
+      <span>© 2026 TechBancada. Todos os direitos reservados.</span>
+      <span>Contato: <a href="mailto:contato@techbancada.com.br">contato@techbancada.com.br</a></span>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

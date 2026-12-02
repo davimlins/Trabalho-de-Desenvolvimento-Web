@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produtos | TechBancada</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body data-page="produtos">
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="../index.html"><b>TB</b>TechBancada</a>
+
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+
+      <nav aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="produtos.html" aria-current="page">Produtos</a></li>
+          <li><a href="cadastro.html">Cadastro</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="admin.html">Administração</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Produtos</h1>
+
+    <div class="toolbar">
+      <input type="search" id="busca" placeholder="Buscar produto..." aria-label="Buscar produto">
+
+      <select id="ordem" aria-label="Ordenar por">
+        <option value="nome">Nome (A–Z)</option>
+        <option value="menor">Menor preço</option>
+        <option value="maior">Maior preço</option>
+      </select>
+    </div>
+
+    <!-- botões de categoria e lista são montados pelo main.js -->
+    <div class="filters" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+    <p class="muted" id="contagem" aria-live="polite"></p>
+    <div class="grid" id="lista"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="in">
+      <span>© 2026 TechBancada. Todos os direitos reservados.</span>
+      <span>Contato: <a href="mailto:contato@techbancada.com.br">contato@techbancada.com.br</a></span>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
